@@ -1,0 +1,20 @@
+{
+  "name": "nexgroww-bot",
+  "version": "1.0.0",
+  "description": "Nexgroww Telegram Bot with Google Sheets Integration",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "googleapis": "^131.0.0",
+    "node-telegram-bot-api": "^0.63.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
