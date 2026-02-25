@@ -7,8 +7,8 @@ const { google } = require("googleapis");
 const fs = require("fs");
 
 // ================= CONFIG =================
-const BOT_TOKEN = "8208063994:AAH-x13P433LgCYnRbvLwzZXUGV1uH7-BUY";
-const SPREADSHEET_ID = "1_UpZjjXFKagpzuOiWm3iCjud0HFgUCV6TwLoQRWuqpI";
+const BOT_TOKEN = process.env.BOT_TOKEN || "8208063994:AAH-x13P433LgCYnRbvLwzZXUGV1uH7-BUY";
+const SPREADSHEET_ID = process.env.SPREADSHEET_ID || "1_UpZjjXFKagpzuOiWm3iCjud0HFgUCV6TwLoQRWuqpI";
 
 // ================= CREDENTIALS =================
 let credentials;
@@ -16,8 +16,20 @@ try {
   credentials = JSON.parse(fs.readFileSync("./credentials.json", "utf8"));
   console.log("✔️ credentials.json loaded successfully");
 } catch (e) {
-  console.log("❌ credentials.json file nahi mili! Error:", e.message);
-  process.exit(1);
+  console.log("⚠️ credentials.json nahi mili, env variable try kar rahe hain...");
+
+  if (!process.env.GOOGLE_CREDENTIALS) {
+    console.error("❌ GOOGLE_CREDENTIALS env variable bhi nahi mila! Bot band ho raha hai.");
+    process.exit(1);
+  }
+
+  try {
+    credentials = JSON.parse(process.env.GOOGLE_CREDENTIALS);
+    console.log("✔️ Credentials env variable se load ho gaye!");
+  } catch (parseErr) {
+    console.error("❌ GOOGLE_CREDENTIALS JSON parse nahi hua:", parseErr.message);
+    process.exit(1);
+  }
 }
 
 // ================= INIT BOT =================
@@ -244,7 +256,6 @@ bot.on("callback_query", async (query) => {
 
     await saveLead(userState[id].data);
 
-    // ✅ FINAL MESSAGE with Admin + Community buttons
     return bot.sendMessage(
       id,
       `🔥 <b>You're all set!</b>
